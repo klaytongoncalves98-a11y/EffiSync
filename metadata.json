@@ -1,6 +1,6 @@
 {
-  "name": "EffiSync - Cofre Inteligente",
-  "description": "Sistema para acompanhamento de seu cofre eletrônico",
+  "name": "EffiSync - Gestão de cofre eletrônico",
+  "description": "Sistema EffiSync para gestão de cofre eletrônico, conciliação financeira e auditoria de sangrias.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

@@ -20,6 +20,7 @@ import { authenticateUser } from '../services/authService';
 import { getStoresList, bootstrapDatabase } from '../services/databaseService';
 import { AuthSession, StoreInfo } from '../types';
 import { RegisterStoreModal } from './RegisterStoreModal';
+import { EffiSyncLogo } from './EffiSyncBrand';
 
 interface LoginPageProps {
   onLoginSuccess: (session: AuthSession) => void;
@@ -88,26 +89,16 @@ export const LoginPage: React.FC<LoginPageProps> = ({
 
       <div className="w-full max-w-md space-y-5 relative z-10">
         
-        {/* Cabeçalho da Marca / Identidade */}
-        <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 shadow-xl shadow-emerald-500/25 border border-emerald-400/30 text-white mb-1">
-            <Vault className="w-7 h-7" />
+        {/* Cabeçalho da Marca / Identidade com Fundo 100% Transparente */}
+        <div className="text-center flex flex-col items-center space-y-3">
+          <div className="py-2">
+            <EffiSyncLogo size="lg" showSubtitle={true} />
           </div>
           
-          <div>
-            <h1 className="text-2xl font-black text-white tracking-tight sm:text-3xl">
-              Auditoria de Cofres
-            </h1>
-            <p className="text-xs text-slate-400 mt-0.5 flex items-center justify-center gap-1.5 font-medium">
-              <Building2 className="w-3.5 h-3.5 text-emerald-400" />
-              Rede Nissei Varejo • Sistema Multi-Lojas Integrado
-            </p>
-          </div>
-
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-slate-800 text-[11px] text-slate-300 shadow-inner">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-900/80 border border-slate-800/80 text-[11px] text-slate-300 shadow-lg backdrop-blur-sm">
             <Database className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
-            <span>Banco de Dados Firestore Conectado</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            <span className="font-medium text-slate-300">Gestão de Cofre Eletrônico • Cloud Firestore</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
           </div>
         </div>
 

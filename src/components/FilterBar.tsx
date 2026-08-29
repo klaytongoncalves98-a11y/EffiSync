@@ -62,7 +62,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   );
 
   return (
-    <div className="bg-slate-800/80 border border-slate-700/80 rounded-xl p-3.5 shadow-sm space-y-3">
+    <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3 backdrop-blur-sm">
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         
         {/* Campo de Busca Textual */}
@@ -74,7 +74,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             placeholder="Buscar por histórico, observação ou operador..."
             value={filters.busca}
             onChange={(e) => onFilterChange({ ...filters, busca: e.target.value })}
-            className="w-full bg-slate-900 border border-slate-700 rounded-lg pl-9 pr-8 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+            className="w-full bg-slate-950/80 border border-slate-700/80 rounded-xl pl-9 pr-8 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
           />
           {filters.busca && (
             <button
@@ -88,7 +88,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
         {/* Intervalo de Datas */}
         <div className="flex items-center space-x-2 flex-wrap gap-y-2 text-xs">
-          <div className="flex items-center space-x-1.5 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1">
+          <div className="flex items-center space-x-1.5 bg-slate-950/80 border border-slate-700/80 rounded-xl px-3 py-1.5">
             <Calendar className="w-3.5 h-3.5 text-slate-400" />
             <span className="text-slate-400 text-[11px]">De:</span>
             <input
@@ -100,7 +100,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             />
           </div>
 
-          <div className="flex items-center space-x-1.5 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1">
+          <div className="flex items-center space-x-1.5 bg-slate-950/80 border border-slate-700/80 rounded-xl px-3 py-1.5">
             <span className="text-slate-400 text-[11px]">Até:</span>
             <input
               id="filtro-data-fim"

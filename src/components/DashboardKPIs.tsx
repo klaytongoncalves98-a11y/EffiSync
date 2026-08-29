@@ -29,16 +29,17 @@ export const DashboardKPIs: React.FC<DashboardKPIsProps> = ({
   const isCompensado = summary.saldo_acumulado_atual > 0.005;
 
   return (
-    <section aria-label="Indicadores de Auditoria" className="space-y-3">
+    <section aria-label="Indicadores de Auditoria" className="space-y-3.5">
       {/* 4 Cards Principais do Dashboard */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         
         {/* CARD 1: Saldo Inicial Anterior */}
         <div 
           id="card-saldo-inicial"
-          className="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 shadow-sm hover:border-slate-600 transition-all flex flex-col justify-between"
+          className="group relative bg-slate-900/80 border border-slate-800 rounded-2xl p-4.5 shadow-xl hover:border-slate-700/80 hover:bg-slate-900 transition-all duration-300 flex flex-col justify-between overflow-hidden"
         >
-          <div className="flex items-center justify-between">
+          <div className="absolute top-0 right-0 w-24 h-24 bg-slate-700/5 rounded-full blur-2xl group-hover:bg-slate-600/10 transition duration-500" />
+          <div className="flex items-center justify-between relative z-10">
             <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
               <Wallet className="w-3.5 h-3.5 text-slate-400" />
               Saldo Inicial (Anterior)
@@ -46,7 +47,7 @@ export const DashboardKPIs: React.FC<DashboardKPIsProps> = ({
             <button
               id="btn-editar-saldo-anterior"
               onClick={onEditSaldoInicial}
-              className="text-xs text-slate-400 hover:text-emerald-400 flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-700/60 hover:bg-slate-700 transition-colors cursor-pointer"
+              className="text-xs text-slate-400 hover:text-emerald-400 flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 transition-colors cursor-pointer"
               title="Alterar Saldo Inicial de Partida"
             >
               <Pencil className="w-3 h-3" />
@@ -54,7 +55,7 @@ export const DashboardKPIs: React.FC<DashboardKPIsProps> = ({
             </button>
           </div>
 
-          <div className="mt-2.5">
+          <div className="mt-3 relative z-10">
             <div className="text-2xl font-bold text-white font-mono-numbers tracking-tight">
               {formatBRL(summary.saldo_inicial_anterior)}
             </div>
@@ -67,20 +68,21 @@ export const DashboardKPIs: React.FC<DashboardKPIsProps> = ({
         {/* CARD 2: Total Sangrias */}
         <div 
           id="card-total-sangrias"
-          className="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 shadow-sm hover:border-slate-600 transition-all flex flex-col justify-between"
+          className="group relative bg-slate-900/80 border border-slate-800 rounded-2xl p-4.5 shadow-xl hover:border-sky-500/30 hover:bg-slate-900 transition-all duration-300 flex flex-col justify-between overflow-hidden"
         >
-          <div className="flex items-center justify-between">
+          <div className="absolute top-0 right-0 w-28 h-28 bg-sky-500/5 rounded-full blur-2xl group-hover:bg-sky-500/10 transition duration-500" />
+          <div className="flex items-center justify-between relative z-10">
             <span className="text-xs font-semibold text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
               <ArrowDownRight className="w-4 h-4 text-sky-400" />
               Total Sangrias
             </span>
-            <span className="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20 font-medium">
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/20 font-medium">
               Retiradas de Caixa
             </span>
           </div>
 
-          <div className="mt-2.5">
-            <div className="text-2xl font-bold text-sky-300 font-mono-numbers tracking-tight">
+          <div className="mt-3 relative z-10">
+            <div className="text-2xl font-bold text-sky-400 font-mono-numbers tracking-tight">
               {formatBRL(summary.total_sangrias)}
             </div>
             <p className="text-[11px] text-slate-400 mt-1">
@@ -92,20 +94,21 @@ export const DashboardKPIs: React.FC<DashboardKPIsProps> = ({
         {/* CARD 3: Total Depósitos */}
         <div 
           id="card-total-depositos"
-          className="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 shadow-sm hover:border-slate-600 transition-all flex flex-col justify-between"
+          className="group relative bg-slate-900/80 border border-slate-800 rounded-2xl p-4.5 shadow-xl hover:border-emerald-500/30 hover:bg-slate-900 transition-all duration-300 flex flex-col justify-between overflow-hidden"
         >
-          <div className="flex items-center justify-between">
+          <div className="absolute top-0 right-0 w-28 h-28 bg-emerald-500/5 rounded-full blur-2xl group-hover:bg-emerald-500/10 transition duration-500" />
+          <div className="flex items-center justify-between relative z-10">
             <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
               <ArrowUpRight className="w-4 h-4 text-emerald-400" />
               Total Depósitos
             </span>
-            <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-medium">
               Entradas Cofre
             </span>
           </div>
 
-          <div className="mt-2.5">
-            <div className="text-2xl font-bold text-emerald-300 font-mono-numbers tracking-tight">
+          <div className="mt-3 relative z-10">
+            <div className="text-2xl font-bold text-emerald-400 font-mono-numbers tracking-tight">
               {formatBRL(summary.total_depositos)}
             </div>
             <p className="text-[11px] text-slate-400 mt-1">
@@ -117,43 +120,43 @@ export const DashboardKPIs: React.FC<DashboardKPIsProps> = ({
         {/* CARD 4: Saldo Acumulado Atual (Depósitos - Sangrias) */}
         <div 
           id="card-saldo-acumulado-atual"
-          className={`rounded-xl p-4 shadow-md border transition-all flex flex-col justify-between ${
+          className={`group relative rounded-2xl p-4.5 shadow-xl border transition-all duration-300 flex flex-col justify-between overflow-hidden ${
             isPendente 
-              ? 'bg-amber-950/40 border-amber-500/40 hover:border-amber-400' 
+              ? 'bg-gradient-to-br from-amber-950/30 via-slate-900 to-slate-900 border-amber-500/30 hover:border-amber-400/50 shadow-amber-500/5' 
               : isCompensado 
-                ? 'bg-indigo-950/40 border-indigo-500/40 hover:border-indigo-400'
-                : 'bg-emerald-950/40 border-emerald-500/40 hover:border-emerald-400'
+                ? 'bg-gradient-to-br from-cyan-950/30 via-slate-900 to-slate-900 border-cyan-500/30 hover:border-cyan-400/50 shadow-cyan-500/5'
+                : 'bg-gradient-to-br from-emerald-950/30 via-slate-900 to-slate-900 border-emerald-500/30 hover:border-emerald-400/50 shadow-emerald-500/5'
           }`}
         >
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between relative z-10">
             <span className={`text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 ${
-              isPendente ? 'text-amber-400' : isCompensado ? 'text-indigo-400' : 'text-emerald-400'
+              isPendente ? 'text-amber-400' : isCompensado ? 'text-cyan-400' : 'text-emerald-400'
             }`}>
               {isPendente && <AlertTriangle className="w-4 h-4 text-amber-400 animate-pulse" />}
               {isZerado && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
-              {isCompensado && <Scale className="w-4 h-4 text-indigo-400" />}
+              {isCompensado && <Scale className="w-4 h-4 text-cyan-400" />}
               Saldo Acumulado Atual
             </span>
 
-            <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wide border ${
+            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide border ${
               isPendente 
                 ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' 
                 : isCompensado 
-                  ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40'
+                  ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40'
                   : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
             }`}>
               {isPendente ? 'Pendente' : isCompensado ? 'Dep. Maior' : '100% Zerado'}
             </span>
           </div>
 
-          <div className="mt-2.5">
+          <div className="mt-3 relative z-10">
             <div className={`text-2xl font-bold font-mono-numbers tracking-tight ${
-              isPendente ? 'text-amber-300' : isCompensado ? 'text-indigo-300' : 'text-emerald-300'
+              isPendente ? 'text-amber-300' : isCompensado ? 'text-cyan-300' : 'text-emerald-300'
             }`}>
               {formatBRL(summary.saldo_acumulado_atual)}
             </div>
             <p className={`text-[11px] mt-1 font-medium ${
-              isPendente ? 'text-amber-300/80' : isCompensado ? 'text-indigo-300/80' : 'text-emerald-400/90'
+              isPendente ? 'text-amber-300/80' : isCompensado ? 'text-cyan-300/80' : 'text-emerald-400/90'
             }`}>
               {isPendente 
                 ? 'Depósitos inferiores às sangrias (saldo a menor)'
@@ -166,7 +169,7 @@ export const DashboardKPIs: React.FC<DashboardKPIsProps> = ({
       </div>
 
       {/* Faixa Secundária de Diagnóstico de Auditoria */}
-      <div className="bg-slate-800/50 border border-slate-700/60 rounded-lg px-4 py-2.5 flex flex-wrap items-center justify-between gap-y-2 text-xs text-slate-300">
+      <div className="bg-slate-900/80 border border-slate-800/90 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-y-2.5 text-xs text-slate-300 shadow-md backdrop-blur-sm">
         <div className="flex items-center space-x-4 flex-wrap gap-y-1">
           <div className="flex items-center space-x-1.5">
             <span className="text-slate-400">Total de Registros:</span>

@@ -14,10 +14,12 @@ import {
   ChevronDown,
   Store,
   ArrowRightLeft,
-  Check
+  Check,
+  Sparkles
 } from 'lucide-react';
 import { AppSettings, AuditSummary, User, StoreInfo } from '../types';
 import { getRoleLabel, getRoleBadgeClass, getUserPermissions } from '../services/authService';
+import { EffiSyncIcon, EffiSyncLogo } from './EffiSyncBrand';
 
 interface HeaderProps {
   currentUser: User;
@@ -82,15 +84,23 @@ export const Header: React.FC<HeaderProps> = ({
           
           {/* Logo, Identidade e Seletor de Loja */}
           <div className="flex items-center space-x-3.5">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-md shadow-emerald-500/20 text-white flex-shrink-0">
-              <Vault className="w-5 h-5" />
+            <div className="relative flex-shrink-0 flex items-center justify-center">
+              <EffiSyncIcon size={38} />
             </div>
 
             <div>
               <div className="flex items-center space-x-2">
-                <h1 className="text-base sm:text-lg font-bold text-white tracking-tight flex items-center gap-1.5">
-                  Conciliação de Cofre
-                </h1>
+                <div className="flex items-baseline font-extrabold tracking-tight">
+                  <span className="text-lg font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-slate-200 to-slate-300">
+                    Effi
+                  </span>
+                  <span className="text-lg font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-cyan-300 to-sky-400">
+                    Sync
+                  </span>
+                  <span className="text-xs font-normal text-emerald-400/90 ml-2 hidden md:inline">
+                    • Gestão de cofre eletrônico
+                  </span>
+                </div>
 
                 {/* Badge de Loja com Seletor caso seja Auditor Corporativo */}
                 {permissions.canSwitchStore && availableStores.length > 1 ? (

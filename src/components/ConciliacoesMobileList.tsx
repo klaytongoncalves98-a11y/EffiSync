@@ -36,7 +36,7 @@ export const ConciliacoesMobileList: React.FC<ConciliacoesMobileListProps> = ({
 
   if (records.length === 0) {
     return (
-      <div className="bg-slate-800/60 border border-slate-700/60 rounded-xl p-8 text-center text-slate-400 text-xs">
+      <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-8 text-center text-slate-400 text-xs shadow-xl">
         Nenhum lançamento encontrado para os filtros ativos.
       </div>
     );
@@ -53,15 +53,15 @@ export const ConciliacoesMobileList: React.FC<ConciliacoesMobileListProps> = ({
         return (
           <div
             key={item.id}
-            className="bg-slate-800/90 border border-slate-700/80 rounded-xl overflow-hidden shadow-sm transition-all"
+            className="bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden shadow-xl transition-all backdrop-blur-sm"
           >
             {/* Cabeçalho do Card */}
             <div 
               onClick={() => setExpandedId(isExpanded ? null : item.id)}
-              className="p-3.5 flex items-center justify-between cursor-pointer hover:bg-slate-750"
+              className="p-3.5 flex items-center justify-between cursor-pointer hover:bg-slate-850"
             >
               <div className="flex items-center space-x-2.5">
-                <span className="w-6 h-6 rounded bg-slate-900 text-slate-400 border border-slate-700 text-[11px] font-mono-numbers flex items-center justify-center font-bold">
+                <span className="w-6 h-6 rounded-lg bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-mono-numbers flex items-center justify-center font-bold">
                   {item.linha_index}
                 </span>
 

@@ -83,17 +83,20 @@ export const ConciliacaoForm: React.FC<ConciliacaoFormProps> = ({
   };
 
   return (
-    <div className="bg-slate-800/90 border border-slate-700/80 rounded-xl p-4 sm:p-5 shadow-md">
-      <div className="flex items-center justify-between mb-3.5">
-        <div className="flex items-center space-x-2">
-          <div className="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+    <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl backdrop-blur-sm">
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center space-x-3">
+          <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shadow-inner">
             <Calculator className="w-4 h-4" />
           </div>
           <div>
-            <h2 className="text-sm font-bold text-white tracking-wide">
-              Novo Lançamento de Conciliação Diária
+            <h2 className="text-sm font-bold text-white tracking-wide flex items-center gap-2">
+              <span>Novo Lançamento de Conciliação Diária</span>
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-normal">
+                Auditoria em Tempo Real
+              </span>
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-400 mt-0.5">
               Registre a sangria retirada do caixa e o depósito correspondente no cofre
             </p>
           </div>
@@ -102,7 +105,7 @@ export const ConciliacaoForm: React.FC<ConciliacaoFormProps> = ({
         <button
           type="button"
           onClick={() => setShowAdvanced(!showAdvanced)}
-          className="text-xs text-slate-400 hover:text-slate-200 transition-colors underline cursor-pointer"
+          className="text-xs text-slate-400 hover:text-emerald-400 transition-colors font-medium cursor-pointer flex items-center gap-1"
         >
           {showAdvanced ? 'Ocultar Detalhes' : '+ Detalhes (Operador/Notas)'}
         </button>

@@ -32,8 +32,8 @@ export const ConciliacoesTable: React.FC<ConciliacoesTableProps> = ({
 }) => {
   if (records.length === 0) {
     return (
-      <div className="bg-slate-800/60 border border-slate-700/60 rounded-xl p-12 text-center">
-        <div className="w-12 h-12 rounded-full bg-slate-700/60 text-slate-400 flex items-center justify-center mx-auto mb-3">
+      <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-12 text-center shadow-xl">
+        <div className="w-12 h-12 rounded-2xl bg-slate-800/80 border border-slate-700/60 text-slate-400 flex items-center justify-center mx-auto mb-3">
           <Layers className="w-6 h-6" />
         </div>
         <h3 className="text-sm font-semibold text-slate-200">Nenhum lançamento encontrado</h3>
@@ -45,11 +45,11 @@ export const ConciliacoesTable: React.FC<ConciliacoesTableProps> = ({
   }
 
   return (
-    <div className="bg-slate-800/90 border border-slate-700/80 rounded-xl shadow-md overflow-hidden">
+    <div className="bg-slate-900/80 border border-slate-800 rounded-2xl shadow-xl overflow-hidden backdrop-blur-sm">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-slate-900/90 text-slate-300 border-b border-slate-700/90 text-[11px] font-bold uppercase tracking-wider">
+            <tr className="bg-slate-950/90 text-slate-300 border-b border-slate-800 text-[11px] font-bold uppercase tracking-wider">
               <th className="py-3 px-3.5 text-center w-12">#</th>
               <th className="py-3 px-3.5 w-28">Data</th>
               <th className="py-3 px-4">Histórico & Observação</th>

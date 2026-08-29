@@ -162,7 +162,7 @@ export function exportToPDF(
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(14);
   doc.setFont('helvetica', 'bold');
-  doc.text('RELATÓRIO DE CONCILIAÇÃO E AUDITORIA DE COFRE', 14, 12);
+  doc.text('EFFISYNC - GESTÃO DE COFRE ELETRÔNICO', 14, 12);
 
   doc.setFontSize(9);
   doc.setFont('helvetica', 'normal');
