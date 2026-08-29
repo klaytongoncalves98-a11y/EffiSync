@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Regras de Lojas e dados isolados por filial
+    match /stores/{storeId} {
+      allow read: if true;
+      allow write: if true;
+
+      match /config/{configId} {
+        allow read, write: if true;
+      }
+
+      match /records/{recordId} {
+        allow read, write: if true;
+      }
+    }
+
+    // Regras de Usuários
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    // Regras de Logs de Auditoria
+    match /audit_logs/{logId} {
+      allow read, write: if true;
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "EffiSync - Cofre Inteligente",
+  "description": "Sistema para acompanhamento de seu cofre eletrônico",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
